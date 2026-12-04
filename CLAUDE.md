@@ -21,7 +21,8 @@ Unit tests on the changed function aren't enough; check the whole flow the user 
 - **Find every reader of changed fields.** When a change alters what gets saved on a comic (publisher, year, volume, cover fields, …), grep for every other place that reads or keeps a copy of those fields: `editForm`/form state initialised from props, other forms, caches, the API's `CANONICAL_FIELDS`. A copy taken at mount (`useState(comic.x)`) goes stale when the comic changes underneath it.
 - **Check external data live.** Any assumption about what ComicVine (or another external API) returns gets confirmed with one real request, not only a mocked test. Keys are in `.env.local`; never print them.
 - **Test UI flows with a component test.** Component tests live in `src/components/__tests__/*.test.jsx` with `// @vitest-environment jsdom` at the top, using `@testing-library/react`. See `ComicDetailView.test.jsx` for the pattern (mock image/cover services, drive the UI, assert what `onSave` receives).
-- In the PR's Testing section, say which user flow was checked and how.
+- **Check UI changes in a real browser.** For changes to layout or a user flow, run the e2e suite against the PR's Vercel preview (`PREVIEW_URL=<branch alias> npm run test:e2e`; see `docs/testing/e2e.md`), and add or update a spec for the new behaviour.
+- In the PR's Testing section, say which user flow was checked and how, including the e2e result.
 
 ## Merge strategy
 
