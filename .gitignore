@@ -50,3 +50,7 @@ docker-compose.override.yml
 
 # Cover GC backups (contain collection data and cover images)
 .gc/
+
+# Playwright e2e output
+/test-results/
+/playwright-report/
